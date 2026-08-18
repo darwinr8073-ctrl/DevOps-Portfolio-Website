@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darwin Prem Kumar R — Cloud Engineer | DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5EF;
+    --bg-alt:#ECEDE4;
+    --canvas-dot: rgba(28,27,31,0.08);
+    --ink:#1C1B1F;
+    --ink-soft:#57585D;
+    --ink-faint:#8B8C86;
+    --amber:#E1972F;
+    --plum:#453A6B;
+    --coral:#E1573F;
+    --line:#D7D8CE;
+    --white:#FFFFFF;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Inter', sans-serif; font-size:16px; line-height:1.55; }
+  ::selection{ background:var(--amber); color:var(--ink); }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; margin:0; letter-spacing:-0.01em; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-faint); }
+  a{ color:inherit; }
+  .canvas-bg{ background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px); background-size: 22px 22px; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+  section{ padding:96px 0; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } section{ padding:64px 0; } }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(244,245,239,0.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+  .nav-name{ font-family:'Fraunces', serif; font-weight:600; font-size:18px; text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{ text-decoration:none; font-size:14px; color:var(--ink-soft); font-weight:500; transition:color .15s ease; }
+  .nav-links a:hover{ color:var(--coral); }
+  @media (max-width:640px){ .nav-links{ gap:16px; } }
+
+  .hero{ position:relative; padding-top:110px; padding-bottom:100px; }
+  .hero h1{ font-size:clamp(38px, 5.8vw, 64px); line-height:1.02; }
+  .hero .role{ font-family:'Fraunces', serif; font-style:italic; font-weight:500; color:var(--plum); font-size:clamp(19px, 2.4vw, 26px); margin-top:10px; }
+  .hero p.lede{ max-width:600px; color:var(--ink-soft); font-size:17px; margin-top:22px; }
+  .tags-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
+  .tag{ font-family:'JetBrains Mono', monospace; font-size:12px; border:1px solid var(--line); background:var(--white); padding:6px 11px; border-radius:20px; color:var(--ink-soft); }
+  .btn-row{ display:flex; gap:12px; margin-top:36px; flex-wrap:wrap; }
+  .btn{ text-decoration:none; font-weight:500; font-size:14px; padding:12px 20px; border-radius:3px; display:inline-flex; align-items:center; gap:8px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn-primary{ background:var(--ink); color:var(--white); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
+  .btn-ghost{ background:transparent; border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  .section-head{ margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:10px; display:block; }
+  .section-head h2{ font-size:clamp(26px,3.6vw,36px); }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:36px; }
+  @media (max-width:700px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-group h3{ font-size:15px; font-family:'JetBrains Mono', monospace; font-weight:500; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:16px; }
+  .skill-item{ margin-bottom:14px; }
+  .skill-item .top{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+  .skill-item .top b{ font-weight:500; }
+  .skill-item .top span{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-faint); }
+  .bar{ height:5px; background:var(--bg-alt); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--coral); }
+
+  /* PROJECTS */
+  .frame{ position:relative; border:1.5px solid var(--ink); }
+  .frame::before, .frame::after{ content:""; position:absolute; width:9px; height:9px; border:1.5px solid var(--ink); background:var(--bg); }
+  .frame::before{ top:-5px; left:-5px; }
+  .frame::after{ bottom:-5px; right:-5px; }
+  .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  @media (max-width:760px){ .proj-grid{ grid-template-columns:1fr; } }
+  .proj-card{ background:var(--white); padding:26px 28px; }
+  .proj-card .status{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--plum); background:#EDEBFA; border:1px solid var(--plum); display:inline-block; padding:2px 8px; border-radius:10px; margin-bottom:12px; }
+  .proj-card h3{ font-size:20px; margin-bottom:10px; }
+  .proj-card p{ color:var(--ink-soft); font-size:14.5px; margin:0 0 14px; }
+  .proj-card ul{ margin:0 0 16px; padding-left:18px; color:var(--ink-soft); font-size:13.5px; }
+  .proj-card ul li{ margin-bottom:5px; }
+  .case-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .case-tags span{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ink-soft); border:1px solid var(--line); padding:3px 8px; border-radius:12px; }
+
+  /* EXPERIENCE */
+  .exp-item{ padding:28px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:200px 1fr; gap:24px; }
+  .exp-item:first-child{ padding-top:0; }
+  @media (max-width:700px){ .exp-item{ grid-template-columns:1fr; gap:8px; } }
+  .exp-item .when{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink-faint); }
+  .exp-item h3{ font-size:19px; margin-bottom:4px; }
+  .exp-item .org{ font-size:14px; color:var(--plum); font-weight:500; margin-bottom:12px; }
+  .exp-item ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:14px; }
+  .exp-item ul li{ margin-bottom:6px; }
+
+  /* EDU */
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  @media (max-width:700px){ .edu-grid{ grid-template-columns:1fr; } }
+  .edu-item{ margin-bottom:18px; }
+  .edu-item .deg{ font-weight:600; font-size:15px; }
+  .edu-item .inst{ color:var(--ink-soft); font-size:14px; }
+  .edu-item .yr{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-faint); }
+
+  .contact{ text-align:left; }
+  .contact h2{ font-size:clamp(30px,4.6vw,48px); max-width:640px; }
+  .contact-links{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-faint); }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  /* BOOT SPLASH */
+  #boot{
+    position:fixed; inset:0; z-index:999;
+    background:var(--ink); color:#D7D8CE;
+    font-family:'JetBrains Mono', monospace;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  #boot.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  #boot .term{ width:100%; max-width:560px; font-size:14px; line-height:1.9; }
+  #boot .line{ opacity:0; white-space:pre; }
+  #boot .line.show{ opacity:1; }
+  #boot .ok{ color:#7CC48A; }
+  #boot .dim{ color:#8B8C86; }
+  #boot .accent{ color:var(--amber); }
+  #boot .prompt{
+    margin-top:22px; opacity:0; cursor:pointer;
+    color:var(--white); border:1px solid #45464A;
+    display:inline-block; padding:9px 16px;
+  }
+  #boot .prompt.show{ opacity:1; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+  #boot .cursor-blink{ display:inline-block; width:8px; }
+</style>
+</head>
+<body class="canvas-bg">
+
+<div id="boot">
+  <div class="term" id="bootTerm"></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="nav-name" href="#top">Darwin Prem Kumar R</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Cloud Engineer · DevOps Engineer</span>
+    <h1 style="margin-top:14px;">Darwin Prem<br>Kumar R</h1>
+    <div class="role">System Administrator, transitioning into DevOps</div>
+    <p class="lede">Hands-on experience with Linux, AWS Cloud, Docker, Terraform, Kubernetes, Jenkins, Git, and GitHub. I enjoy automating infrastructure, building CI/CD pipelines, deploying cloud-native applications, and continuously improving my DevOps skills through real-world projects.</p>
+    <div class="tags-row">
+      <span class="tag">AWS</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Terraform</span>
+      <span class="tag">Kubernetes</span>
+      <span class="tag">Jenkins</span>
+      <span class="tag">Linux</span>
+    </div>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="mailto:darwinr8073@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Skill tree</span>
+      <h2>What I work with.</h2>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group">
+          <h3>Operating systems</h3>
+          <div class="skill-item"><div class="top"><b>Linux</b><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="top"><b>Shell Scripting</b><span>70%</span></div><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+        </div>
+        <div class="skill-group" style="margin-top:30px;">
+          <h3>Cloud platforms</h3>
+          <div class="skill-item"><div class="top"><b>AWS</b><span>70%</span></div><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+        </div>
+        <div class="skill-group" style="margin-top:30px;">
+          <h3>Version control</h3>
+          <div class="skill-item"><div class="top"><b>Git</b><span>80%</span></div><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+          <div class="skill-item"><div class="top"><b>GitHub</b><span>80%</span></div><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group">
+          <h3>Containers &amp; orchestration</h3>
+          <div class="skill-item"><div class="top"><b>Docker</b><span>75%</span></div><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+          <div class="skill-item"><div class="top"><b>Kubernetes</b><span>55%</span></div><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+        </div>
+        <div class="skill-group" style="margin-top:30px;">
+          <h3>Infra as code &amp; CI/CD</h3>
+          <div class="skill-item"><div class="top"><b>Terraform</b><span>60%</span></div><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+          <div class="skill-item"><div class="top"><b>Jenkins</b><span>60%</span></div><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+        </div>
+        <div class="skill-group" style="margin-top:30px;">
+          <h3>Monitoring &amp; observability</h3>
+          <div class="skill-item"><div class="top"><b>Prometheus</b><span>50%</span></div><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+          <div class="skill-item"><div class="top"><b>Grafana</b><span>50%</span></div><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Projects — 05 shipped</span>
+      <h2>Things I've built.</h2>
+    </div>
+    <div class="proj-grid">
+
+      <div class="frame proj-card">
+        <span class="status">Cleared</span>
+        <h3>Docker Three-Tier Application</h3>
+        <p>A three-tier application containerized and orchestrated with Docker Compose — frontend, backend, and database running as separate services behind Nginx.</p>
+        <ul>
+          <li>Set up multi-container architecture with Docker Compose.</li>
+          <li>Configured Nginx as reverse proxy for the frontend layer.</li>
+          <li>Connected backend service to a containerized database.</li>
+        </ul>
+        <div class="case-tags"><span>Docker Compose</span><span>Nginx</span><span>Backend</span><span>Database</span></div>
+      </div>
+
+      <div class="frame proj-card">
+        <span class="status">Cleared</span>
+        <h3>AWS Application Deployment</h3>
+        <p>Deployed a containerized application on AWS EC2, served through Nginx.</p>
+        <ul>
+          <li>Provisioned and configured an EC2 instance for hosting.</li>
+          <li>Containerized the application with Docker.</li>
+          <li>Set up Nginx to route and serve traffic to the app.</li>
+        </ul>
+        <div class="case-tags"><span>AWS</span><span>EC2</span><span>Docker</span><span>Nginx</span></div>
+      </div>
+
+      <div class="frame proj-card">
+        <span class="status">Cleared</span>
+        <h3>Terraform Multi-Region Infrastructure</h3>
+        <p>Infrastructure as Code setup spanning two AWS regions — Mumbai and Virginia — provisioned entirely with Terraform.</p>
+        <ul>
+          <li>Wrote Terraform configs to provision resources across ap-south-1 (Mumbai) and us-east-1 (Virginia).</li>
+          <li>Managed multi-region state and provider configuration.</li>
+          <li>Automated repeatable, version-controlled infrastructure deployment.</li>
+        </ul>
+        <div class="case-tags"><span>Terraform</span><span>AWS</span><span>Multi-Region</span><span>IaC</span></div>
+      </div>
+
+      <div class="frame proj-card">
+        <span class="status">Cleared</span>
+        <h3>React Containerization</h3>
+        <p>A React application containerized with Docker and served through Nginx for production deployment.</p>
+        <ul>
+          <li>Built a multi-stage Dockerfile to build and serve the React app.</li>
+          <li>Configured Nginx to serve static production assets.</li>
+          <li>Optimized image size for faster container startup.</li>
+        </ul>
+        <div class="case-tags"><span>React</span><span>Docker</span><span>Nginx</span></div>
+      </div>
+
+      <div class="frame proj-card" style="grid-column: 1 / -1;">
+        <span class="status">Cleared</span>
+        <h3>Jenkins CI/CD Pipeline</h3>
+        <p>Automated build-and-deploy pipeline using Jenkins for continuous integration and delivery.</p>
+        <ul>
+          <li>Configured Jenkins pipeline stages for build, test, and deploy.</li>
+          <li>Automated pipeline triggers on code changes.</li>
+          <li>Integrated with version control for continuous delivery.</li>
+        </ul>
+        <div class="case-tags"><span>Jenkins</span><span>CI/CD</span><span>Pipeline Automation</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've worked.</h2>
+    </div>
+
+    <div class="exp-item">
+      <div class="when">Oct 2024 – Present<br>Bangalore, India</div>
+      <div>
+        <h3>System Administrator I</h3>
+        <div class="org">Fidelity National Information Services (FIS)</div>
+        <ul>
+          <li>Provided technical support to US-based clients and end users in a production environment as part of an Offshore Development Center (ODC) support model.</li>
+          <li>Installed, configured, and maintained enterprise software applications across Windows systems, ensuring consistent uptime and performance.</li>
+          <li>Managed incidents and service requests end-to-end, ensuring timely resolution within defined SLAs and ITIL-based support processes.</li>
+          <li>Troubleshot application, login, access, connectivity, and system-related issues, and supported Citrix/VDI users with application access and session issues.</li>
+          <li>Prioritized and handled incidents based on severity and business impact, coordinating with L2/L3 and cross-functional teams on complex technical issues.</li>
+          <li>Maintained accurate ticket documentation, troubleshooting details, and resolution notes, with a strong focus on customer satisfaction and SLA compliance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="when">Apr 2024<br>Bangalore, India</div>
+      <div>
+        <h3>System Engineer</h3>
+        <div class="org">Novo Nordisk</div>
+        <ul>
+          <li>Provided technical support for office infrastructure, including printer systems, resolving connectivity failures, driver errors, and hardware faults.</li>
+          <li>Maintained meeting room technology, ensuring conferencing systems, audio/video equipment, and network access were fully operational for daily meetings.</li>
+          <li>Delivered responsive end-user support by diagnosing issues and implementing solutions to maintain smooth day-to-day operations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="when">Nov 2022<br>Bangalore, India</div>
+      <div>
+        <h3>Network Engineer Intern</h3>
+        <div class="org">Livermore Technology</div>
+        <ul>
+          <li>Monitored AWS EC2 instances for uptime, CPU utilization, and overall resource performance, ensuring consistent system availability.</li>
+          <li>Performed network monitoring on physical and virtual routers/switches, identifying and resolving connectivity and performance issues.</li>
+          <li>Led incident troubleshooting and root cause analysis, ensuring timely resolution of technical issues.</li>
+          <li>Provided remote technical support to US-based clients on network and system issues, maintaining clear communication through to issue closure.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Education &amp; certifications</span>
+      <h2>Background.</h2>
+    </div>
+    <div class="edu-grid">
+      <div>
+        <div class="edu-item">
+          <div class="deg">Bachelor of Engineering (BE), Electronics and Communication Engineering</div>
+          <div class="inst">Paavai Engineering College, Tamil Nadu</div>
+          <div class="yr">2021</div>
+        </div>
+      </div>
+      <div>
+        <div class="edu-item">
+          <div class="deg">DevOps Course — AWS Cloud</div>
+          <div class="inst">GUVI Technology</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">CCNA (Cisco Certified Network Associate)</div>
+          <div class="inst">Bsoft Institute</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2 style="margin-top:12px;">Open to DevOps / Cloud Engineering roles.</h2>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:darwinr8073@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/darwin-prem-kumar-r-b944783b2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/darwinr8073-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Darwin Prem Kumar R</span>
+    <span>Cloud Engineer · DevOps Engineer</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lines = [
+    { html: '&gt; INITIALIZING CHARACTER FILE...', cls: 'dim' },
+    { html: '', cls: '' },
+    { html: '&gt; LOADING: DARWIN_PREM_KUMAR_R.PROFILE', cls: '' },
+    { html: '&gt; CLASS: DEVOPS_ENGINEER', cls: 'accent' },
+    { html: '&gt; STATUS: AVAILABLE_FOR_HIRE', cls: 'ok' },
+    { html: '', cls: '' },
+    { html: 'Linux.......................<span class="ok">OK</span>', cls: '' },
+    { html: 'AWS Cloud...................<span class="ok">OK</span>', cls: '' },
+    { html: 'Docker Engine...............<span class="ok">OK</span>', cls: '' },
+    { html: 'Terraform...................<span class="ok">OK</span>', cls: '' },
+    { html: 'Kubernetes..................<span class="ok">OK</span>', cls: '' },
+    { html: 'Jenkins.....................<span class="ok">OK</span>', cls: '' },
+    { html: 'Git &amp; GitHub...............<span class="ok">OK</span>', cls: '' },
+    { html: 'Prometheus..................<span class="ok">OK</span>', cls: '' },
+    { html: 'Grafana.....................<span class="ok">OK</span>', cls: '' },
+    { html: '', cls: '' },
+    { html: '&gt; ACCESS GRANTED', cls: 'ok' }
+  ];
+
+  var term = document.getElementById('bootTerm');
+  var boot = document.getElementById('boot');
+  var i = 0;
+
+  function next(){
+    if(i >= lines.length){
+      var prompt = document.createElement('div');
+      prompt.className = 'prompt';
+      prompt.id = 'bootPrompt';
+      prompt.textContent = 'PRESS ENTER TO CONTINUE_';
+      term.appendChild(prompt);
+      requestAnimationFrame(function(){ prompt.classList.add('show'); });
+      return;
+    }
+    var el = document.createElement('div');
+    el.className = 'line' + (lines[i].cls ? ' ' + lines[i].cls : '');
+    el.innerHTML = lines[i].html || '&nbsp;';
+    term.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('show'); });
+    i++;
+    setTimeout(next, lines[i-1].html === '' ? 90 : 140);
+  }
+  next();
+
+  function dismiss(){
+    boot.classList.add('hidden');
+    document.removeEventListener('keydown', onKey);
+    boot.removeEventListener('click', dismiss);
+  }
+  function onKey(e){
+    if(e.key === 'Enter') dismiss();
+  }
+  document.addEventListener('keydown', onKey);
+  boot.addEventListener('click', function(e){
+    if(e.target.id === 'bootPrompt' || e.target.id === 'boot') dismiss();
+  });
+})();
+</script>
+
+</body>
+</html>
